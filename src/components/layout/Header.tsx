@@ -1,4 +1,5 @@
 import { SITE_NAME } from '@/constants'
+import { ThemeToggle } from '@/components/common/ThemeToggle'
 
 const navLinks = [
   { label: 'Home', href: '#hero' },
@@ -13,8 +14,8 @@ export function Header() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border/50">
       <div className="mx-auto max-w-6xl flex items-center justify-between px-4 sm:px-6 h-16">
-        <a href="#hero" className="text-lg font-bold tracking-tight text-foreground">
-          {SITE_NAME}
+        <a href="#hero" className="text-lg font-bold tracking-tight">
+          <span className="gradient-text">{SITE_NAME}</span>
         </a>
 
         <nav className="hidden md:flex items-center gap-1">
@@ -27,7 +28,14 @@ export function Header() {
               {link.label}
             </a>
           ))}
+          <div className="ml-2">
+            <ThemeToggle />
+          </div>
         </nav>
+
+        <div className="flex items-center gap-1 md:hidden">
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   )
