@@ -18,10 +18,13 @@ const navLinks = [
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileOpen, setIsMobileOpen] = useState(false)
+  const [scrollProgress, setScrollProgress] = useState(0)
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20)
+      const totalHeight = document.documentElement.scrollHeight - window.innerHeight
+      setScrollProgress(totalHeight > 0 ? (window.scrollY / totalHeight) * 100 : 0)
     }
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
@@ -48,6 +51,13 @@ export function Header() {
 
   return (
     <>
+      <div className="fixed top-0 left-0 right-0 z-[60] h-0.5">
+        <div
+          className="h-full bg-gradient-to-r from-purple-500 via-purple-400 to-purple-600 transition-all duration-150 ease-out"
+          style={{ width: `${scrollProgress}%` }}
+        />
+      </div>
+
       <header
         className={cn(
           'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
