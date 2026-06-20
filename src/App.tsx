@@ -1,3 +1,11 @@
+import { RouterProvider } from 'react-router-dom'
+import { HelmetProvider } from 'react-helmet-async'
+import { router } from '@/routes'
+
 export default function App() {
-  return <h1>Hello, Portfolio</h1>
+  return (
+    <HelmetProvider>
+      <RouterProvider router={router} />
+    </HelmetProvider>
+  )
 }
