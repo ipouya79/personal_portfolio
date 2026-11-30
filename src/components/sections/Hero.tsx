@@ -4,10 +4,9 @@ import { Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { SocialLinks } from '@/components/common/SocialLinks'
 import { portfolioData } from '@/data/portfolio'
-import { RESUME_URL } from '@/constants'
 
 export function Hero() {
-  const { name, title, heroDescription, socialLinks } = portfolioData
+  const { name, title, heroDescription, socialLinks, contact } = portfolioData
   const sectionRef = useRef<HTMLDivElement>(null)
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
 
@@ -83,8 +82,9 @@ export function Hero() {
               transition={{ duration: 0.5, delay: 0.3 }}
               className="flex flex-wrap items-center gap-3 sm:gap-4"
             >
-              <Button size="lg" as="a" href={RESUME_URL} download magnetic>
-                Download Resume
+              {/* TODO: swap back to a real /resume.pdf download once one is added to public/ */}
+              <Button size="lg" as="a" href={contact.linkedin} target="_blank" rel="noopener noreferrer" magnetic>
+                View LinkedIn
               </Button>
               <Button variant="outline" size="lg" as="a" href="#contact" magnetic>
                 Contact Me
