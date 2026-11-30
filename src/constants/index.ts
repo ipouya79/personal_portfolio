@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://pouyabakhshi.dev'
+export const SITE_URL = 'https://pouyabakhshi.ir'
 export const SITE_NAME = 'Pouya Bakhshi'
 export const SITE_TITLE = 'Pouya Bakhshi | Front-End Developer'
 export const SITE_DESCRIPTION =

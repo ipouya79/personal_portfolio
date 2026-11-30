@@ -2,11 +2,13 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { motion } from 'framer-motion'
-import { Loader2, Rocket } from 'lucide-react'
+import { Loader2, Rocket, AlertCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { useState } from 'react'
+import { sendTelegramMessage } from '@/lib/telegram'
+import { portfolioData } from '@/data/portfolio'
 
 const contactSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
@@ -19,6 +21,7 @@ type ContactFormData = z.infer<typeof contactSchema>
 
 export function ContactForm() {
   const [isSubmitted, setIsSubmitted] = useState(false)
+  const [submitError, setSubmitError] = useState(false)
 
   const {
     register,
@@ -29,8 +32,13 @@ export function ContactForm() {
     resolver: zodResolver(contactSchema),
   })
 
-  const onSubmit = async () => {
-    await new Promise((resolve) => setTimeout(resolve, 1000))
+  const onSubmit = async (data: ContactFormData) => {
+    setSubmitError(false)
+    const sent = await sendTelegramMessage(data)
+    if (!sent) {
+      setSubmitError(true)
+      return
+    }
     setIsSubmitted(true)
     reset()
     setTimeout(() => setIsSubmitted(false), 5000)
@@ -56,6 +64,18 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
+      {submitError && (
+        <div className="flex items-start gap-2 rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive-foreground">
+          <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
+          <span>
+            Something went wrong sending your message. Please email me directly at{' '}
+            <a href={`mailto:${portfolioData.contact.email}`} className="underline font-medium">
+              {portfolioData.contact.email}
+            </a>
+            .
+          </span>
+        </div>
+      )}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <Input
           id="name"
